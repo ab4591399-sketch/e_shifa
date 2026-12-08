@@ -1,27 +1,35 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import {
-  AuthButton,
-  AuthField,
-  AuthHeader,
-  AuthIntro,
-  AuthLayout,
-  AuthTerms,
+  OrDivider,
+  PillButton,
+  ScreenContainer,
 } from '../../shared/AuthComponents';
-import styles from './LoginEmail.styles';
+import {
+  EmailField,
+  FieldLabel,
+  LoginHeader,
+  LoginSectionIntro,
+  PasswordField,
+  SignUpPrompt,
+} from '../../shared/LoginFields';
+import { ArrowRightBoldWhite, EmailYellow } from '../../shared/icons';
+import { isValidEmail } from '../../shared/validation';
+import styles, { loginEmailGradient } from './LoginEmail.styles';
 
+// Figma: "Login 2" (patient login with email + password)
 export default function LoginEmail({
   email,
   onChangeEmail,
   onBack,
   onContinue,
-  onLoginWithNumber,
+  onLoginWithPhone,
+  onSignUp,
 }) {
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
 
   const continueWithEmail = () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!isValidEmail(email)) {
       Alert.alert('Check your email', 'Enter a valid email address to continue.');
       return;
     }
@@ -33,52 +41,60 @@ export default function LoginEmail({
   };
 
   return (
-    <AuthLayout>
-      <AuthHeader onBack={onBack} />
-      <AuthIntro
-        title="Login with Email"
-        description="Enter your email and password to continue."
+    <ScreenContainer
+      gradient={loginEmailGradient}
+      header={<LoginHeader variant="patient" onBack={onBack} />}>
+      <Text style={styles.title}>Access Your Health Records</Text>
+      <Text style={styles.subtitle}>
+        {'Log in to manage appointments,\nconsultations and more.'}
+      </Text>
+
+      <LoginSectionIntro
+        style={styles.section}
+        icon={<EmailYellow />}
+        title="Enter Your Email"
+        description="We’ll send you a verification code to your email address."
+        titleStyle={styles.sectionTitle}
+        descriptionStyle={styles.sectionDescription}
       />
-      <View style={styles.form}>
-        <AuthField
-          label="Email address"
-          placeholder="you@example.com"
-          value={email}
-          onChangeText={onChangeEmail}
-          icon={require('../../../public/email.png')}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-        <AuthField
-          label="Password"
-          placeholder="Enter your password"
-          value={password}
-          onChangeText={setPassword}
-          icon={require('../../../public/password.png')}
-          secureTextEntry={!showPassword}
-          autoCapitalize="none"
-          accessory={
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => setShowPassword(value => !value)}
-              hitSlop={8}>
-              <Text style={styles.showPassword}>
-                {showPassword ? 'Hide' : 'Show'}
-              </Text>
-            </Pressable>
-          }
-        />
-      </View>
-      <AuthButton title="Continue" onPress={continueWithEmail} />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Login with Number"
+
+      <FieldLabel style={styles.emailLabel}>Email</FieldLabel>
+      <EmailField
+        value={email}
+        onChangeText={onChangeEmail}
+        style={styles.emailField}
+      />
+
+      <FieldLabel style={styles.passwordLabel}>Password</FieldLabel>
+      <PasswordField
+        value={password}
+        onChangeText={setPassword}
+        style={styles.passwordField}
+      />
+
+      <PillButton
+        title="Continue"
+        testID="auth-continue"
+        onPress={continueWithEmail}
+        style={styles.continueButton}
+        textStyle={styles.buttonText}
+        rightIcon={<ArrowRightBoldWhite />}
+        rightIconStyle={styles.continueIcon}
+      />
+
+      <OrDivider style={styles.divider} />
+
+      <PillButton
+        title="Login with Phone Number"
         testID="login-with-number"
-        onPress={onLoginWithNumber}
-        style={styles.phoneButton}>
-        <Text style={styles.phoneButtonText}>Login with Number</Text>
-      </Pressable>
-      <AuthTerms />
-    </AuthLayout>
+        onPress={onLoginWithPhone}
+        style={styles.phoneButton}
+        textStyle={[styles.buttonText, styles.phoneText]}
+        rightIcon={<ArrowRightBoldWhite />}
+        rightIconStyle={styles.phoneIcon}
+      />
+      <SignUpPrompt onPress={onSignUp} />
+      <View style={styles.bottomSpace} />
+    </ScreenContainer>
   );
 }

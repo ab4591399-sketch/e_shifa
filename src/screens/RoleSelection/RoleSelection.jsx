@@ -1,65 +1,72 @@
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Brand from '../../shared/Brand';
-import styles from './RoleSelection.styles';
+import { Image, Text, View } from 'react-native';
+import {
+  CroppedImage,
+  EShifaLogo,
+  PillButton,
+  ScreenContainer,
+} from '../../shared/AuthComponents';
+import {
+  RoleUnderline,
+  RoleWaveBottom,
+  RoleWaveTop,
+} from '../../shared/icons';
+import styles, { roleGradient, patientCrop } from './RoleSelection.styles';
 
-const roles = [
-  {
-    role: 'Patient',
-    description: 'Find care and manage your health',
-    image: require('../../../public/join_us_patient.png'),
-  },
-  {
-    role: 'Doctor',
-    description: 'Connect with patients and provide care',
-    image: require('../../../public/join_us_doctor.png'),
-  },
-];
-
-export default function RoleSelection({ onBack, onSelect }) {
+// Figma: "Role Based Screen"
+export default function RoleSelection({ onSelect }) {
   return (
-    <SafeAreaView style={styles.screen}>
+    <ScreenContainer
+      gradient={roleGradient}
+      decorations={
+        <>
+          <View style={styles.waveTop} pointerEvents="none">
+            <RoleWaveTop />
+          </View>
+          <View style={styles.waveBottom} pointerEvents="none">
+            <RoleWaveBottom />
+          </View>
+        </>
+      }>
       <View style={styles.header}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          onPress={onBack}
-          style={styles.backButton}>
-          <Text style={styles.backArrow}>‹</Text>
-        </Pressable>
-        <Brand />
+        <Text style={styles.title}>{'Join\nUs!'}</Text>
+        <View style={styles.underline}>
+          <RoleUnderline />
+        </View>
+        <EShifaLogo width={155.39} height={132.51} style={styles.logo} />
       </View>
-      <View style={styles.intro}>
-        <Text style={styles.eyebrow}>WELCOME TO ESHIFA</Text>
-        <Text style={styles.title}>How will you use eShifa?</Text>
-        <Text style={styles.description}>
-          Choose your role to get started with a care experience made for you.
-        </Text>
+
+      <CroppedImage
+        source={require('../../../public/images/role_patient.png')}
+        crop={patientCrop}
+        style={[styles.photo, styles.patientPhoto]}
+      />
+      <PillButton
+        title="Join Us as a Patient"
+        accessibilityLabel="Continue as Patient"
+        testID="role-patient"
+        onPress={() => onSelect('Patient')}
+        inline
+        style={styles.button}
+        textStyle={styles.buttonText}
+      />
+
+      <View style={[styles.photo, styles.doctorPhoto]}>
+        <Image
+          source={require('../../../public/images/role_doctor.png')}
+          style={styles.doctorImage}
+          resizeMode="cover"
+        />
       </View>
-      <View style={styles.cards}>
-        {roles.map(item => (
-          <Pressable
-            key={item.role}
-            accessibilityRole="button"
-            accessibilityLabel={`Continue as ${item.role}`}
-            testID={`role-${item.role.toLowerCase()}`}
-            onPress={() => onSelect(item.role)}
-            style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-            <View style={styles.imageWrap}>
-              <Image source={item.image} style={styles.image} resizeMode="contain" />
-            </View>
-            <View style={styles.cardCopy}>
-              <View style={styles.titleRow}>
-                <Text style={styles.roleTitle}>I’m a {item.role}</Text>
-                <Text style={styles.arrow}>→</Text>
-              </View>
-              <Text style={styles.roleDescription}>{item.description}</Text>
-            </View>
-          </Pressable>
-        ))}
-      </View>
-      <Text style={styles.footer}>Your information stays private and secure.</Text>
-    </SafeAreaView>
+      <PillButton
+        title="Join Us as a Doctor"
+        accessibilityLabel="Continue as Doctor"
+        testID="role-doctor"
+        onPress={() => onSelect('Doctor')}
+        inline
+        style={[styles.button, styles.lastButton]}
+        textStyle={styles.buttonText}
+      />
+    </ScreenContainer>
   );
 }

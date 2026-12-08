@@ -1,22 +1,63 @@
-import { StyleSheet } from 'react-native';
 import colors from '../../theme/colors';
+import fonts from '../../theme/fonts';
+import { createStyles } from '../../theme/scale';
 
-export default StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24, paddingTop: 12 },
-  content: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingBottom: 20 },
-  iconWrap: {
-    width: 142,
-    height: 142,
-    borderRadius: 38,
+// Figma fill: black -> #196EF7 at 50% of the 917px frame (~420px below the status bar).
+export const headerGradient = {
+  stops: [
+    [0, '#000000'],
+    [1, '#196EF7'],
+  ],
+};
+
+// Sheet offsets are measured from the top of the white sheet (Figma y - 260).
+export default createStyles({
+  header: { height: 190 },
+  headerGradient: { position: 'absolute', top: 0, left: 0, right: 0, height: 420 },
+  logo: { alignSelf: 'center', marginTop: 8 },
+
+  sheet: {
+    flexGrow: 1,
+    paddingBottom: 32,
     backgroundColor: colors.white,
+    borderTopLeftRadius: 40,
+    borderTopRightRadius: 40,
+  },
+  handle: { position: 'absolute', top: 14, left: 0, right: 0 },
+
+  body: {
+    flexGrow: 1,
+    minHeight: 380,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 30,
+    paddingHorizontal: 36,
   },
-  icon: { width: 104, height: 104 },
-  eyebrow: { color: colors.accentText, fontSize: 10, letterSpacing: 1.5, fontWeight: '700', marginBottom: 9 },
-  title: { color: colors.ink, fontSize: 30, lineHeight: 38, fontWeight: '800', textAlign: 'center' },
-  description: { color: '#48636A', fontSize: 14, lineHeight: 21, textAlign: 'center', marginTop: 10, maxWidth: 310 },
-  bottom: { paddingBottom: 5 },
-  footer: { color: '#57757D', textAlign: 'center', fontSize: 11, paddingTop: 13, paddingBottom: 5 },
+  checkRing: {
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(247,173,25,0.12)',
+  },
+  title: {
+    marginTop: 28,
+    textAlign: 'center',
+    color: colors.navy,
+    fontFamily: fonts.poppins.bold,
+    fontSize: 24,
+    lineHeight: 34,
+  },
+  message: {
+    marginTop: 8,
+    textAlign: 'center',
+    color: colors.grey,
+    fontFamily: fonts.poppins.regular,
+    fontSize: 14,
+    lineHeight: 22,
+  },
+
+  button: {},
+  buttonText: {},
+  buttonIcon: {},
 });

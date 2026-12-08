@@ -1,55 +1,52 @@
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Brand from '../../shared/Brand';
-import styles from './GettingStarted.styles';
+import { Text, View } from 'react-native';
+import {
+  CroppedImage,
+  PillButton,
+  ScreenContainer,
+} from '../../shared/AuthComponents';
+import { ArrowRightWhite, SignIn } from '../../shared/icons';
+import styles, { welcomeGradient, heroCrop } from './GettingStarted.styles';
 
-export default function GettingStarted({ onContinue }) {
+// Figma: "01. Welcome / Onboarding Screen"
+export default function GettingStarted({ onGetStarted, onSignIn }) {
   return (
-    <SafeAreaView style={styles.screen}>
-      <View style={styles.header}>
-        <Brand />
-        <View style={styles.stepPill}>
-          <View style={styles.activeDot} />
-          <View style={styles.dot} />
-          <View style={styles.dot} />
-        </View>
-      </View>
-      <View style={styles.hero}>
-        <Image
-          source={require('../../../public/get_started.png')}
-          style={styles.heroImage}
-          resizeMode="contain"
-        />
-        <View style={styles.heroBadge}>
-          <Image
-            source={require('../../../public/check_contaner.png')}
-            style={styles.badgeIcon}
-            resizeMode="contain"
-          />
-          <Text style={styles.badgeText}>Care that comes to you</Text>
-        </View>
-      </View>
+    <ScreenContainer gradient={welcomeGradient} scroll={false}>
       <View style={styles.copy}>
-        <Text style={styles.eyebrow}>YOUR HEALTH, MADE EASIER</Text>
-        <Text style={styles.title}>
-          Healthcare, right{'\n'}at your fingertips.
-        </Text>
+        <Text style={styles.title}>{'Care Beyond\nBoundaries'}</Text>
         <Text style={styles.description}>
-          Connect with trusted doctors and get the care you need, wherever you
-          are.
+          Quality healthcare made simple, accessible, and convenient through
+          virtual consultations with trusted healthcare professionals.
         </Text>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Get started"
-        testID="get-started"
-        onPress={onContinue}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-        <Text style={styles.buttonText}>Get started</Text>
-        <Text style={styles.buttonArrow}>→</Text>
-      </Pressable>
-      <Text style={styles.footer}>Trusted care. A healthier you.</Text>
-    </SafeAreaView>
+
+      {/* The doctor photo fills whatever height is left between copy and buttons. */}
+      <View style={styles.heroArea}>
+        <CroppedImage
+          source={require('../../../public/images/welcome_doctor.png')}
+          crop={heroCrop}
+          style={styles.hero}
+        />
+      </View>
+
+      <View style={styles.actions}>
+        <PillButton
+          title="Get Started"
+          testID="get-started"
+          onPress={onGetStarted}
+          style={styles.primary}
+          textStyle={styles.primaryText}
+          rightIcon={<ArrowRightWhite />}
+        />
+        <PillButton
+          title="I already have an account"
+          testID="already-have-account"
+          onPress={onSignIn}
+          style={styles.secondary}
+          textStyle={styles.secondaryText}
+          rightIcon={<SignIn />}
+        />
+      </View>
+    </ScreenContainer>
   );
 }

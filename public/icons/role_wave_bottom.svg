@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" width="549" height="113" viewBox="0 0 549 113" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000008390">
+<path id="Ellipse 37" opacity="0.5" d="M549 65.9476C549 91.9339 438.958 113 303.214 113C167.471 113 57.4289 91.9339 57.4289 65.9476C57.4289 39.9613 -79.1478 -19.1948 88.5678 6.19856C166.475 73.4162 549 39.9613 549 65.9476Z" fill="url(#paint0_linear_0_8)"/>
+<path id="Ellipse 38" opacity="0.5" d="M544 78.5181C544 93.6959 433.958 106 298.214 106C162.471 106 52.4289 93.6959 52.4289 78.5181C52.4289 63.3402 -84.1478 28.7889 83.5678 43.6204C161.475 82.8803 544 63.3402 544 78.5181Z" fill="url(#paint1_radial_0_8)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_8" x1="549" y1="56.5001" x2="5" y2="56.5001" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C4F5FF"/>
+<stop offset="0.495192" stop-color="#FFF9E0"/>
+<stop offset="1" stop-color="#C4F5FF"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(272 73) scale(272 33)">
+<stop stop-color="#AEEDF9"/>
+<stop offset="1" stop-color="#55BCD0"/>
+</radialGradient>
+</defs>
+</svg>

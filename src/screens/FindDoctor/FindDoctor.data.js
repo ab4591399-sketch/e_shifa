@@ -1,0 +1,61 @@
+// Dummy doctors shown on "Find Doctor" (replace with API data later).
+// Photos are 1x crops from the design export; drop HD versions in at the same paths.
+export const DOCTORS = [
+  {
+    id: 'binte-zainab',
+    name: 'Dr  Binte Zainab',
+    degree: 'MBBS, General Physician',
+    specialty: 'General Physician',
+    rating: 4.8,
+    reviews: 124,
+    fee: 500,
+    available: true,
+    photo: require('../../../public/images/booking/doctor_binte_zainab.png'),
+  },
+  {
+    id: 'ayesha-bibi',
+    name: 'Dr Ayesha Bibi',
+    degree: 'MBBS, Cardiologist',
+    specialty: 'Cardiologist',
+    rating: 4,
+    reviews: 101,
+    fee: 400,
+    available: true,
+    photo: require('../../../public/images/booking/doctor_ayesha_bibi.png'),
+  },
+  {
+    id: 'hina-fatima',
+    name: 'Dr Hina Fatima',
+    degree: 'MBBS, Dermatologist',
+    specialty: 'Dermatologist',
+    rating: 4.5,
+    reviews: 144,
+    fee: 800,
+    available: false,
+    photo: require('../../../public/images/booking/doctor_hina_fatima.png'),
+  },
+  {
+    id: 'ramzan',
+    name: 'Dr Ramzan',
+    degree: 'MBBS, Dentist',
+    specialty: 'Dentist',
+    rating: 3.5,
+    reviews: 87,
+    fee: 1000,
+    available: true,
+    photo: require('../../../public/images/booking/doctor_ramzan.png'),
+  },
+  {
+    id: 'ubaid-ullah',
+    name: 'Dr  Ubaid Ullah',
+    degree: 'MBBS, MRCS, FRCSII',
+    specialty: 'Ophthalmologist',
+    rating: 3,
+    reviews: 59,
+    fee: 700,
+    available: true,
+    photo: require('../../../public/images/booking/doctor_ubaid_ullah.png'),
+  },
+];
+
+export const FILTERS = ['Speciality', 'Symptoms', 'Favourite'];

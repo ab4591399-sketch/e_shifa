@@ -1,68 +1,82 @@
-import { StyleSheet } from 'react-native';
 import colors from '../../theme/colors';
+import fonts from '../../theme/fonts';
+import { createStyles } from '../../theme/scale';
 
-export default StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24 },
-  header: {
-    height: 66,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+export const welcomeGradient = {
+  stops: [
+    [0, '#FFFFFF'],
+    [0.19231, '#BCE4ED'],
+    [0.46635, '#80C1CF'],
+    [0.74519, '#BAE1E9'],
+    [0.99519, '#FFFFFF'],
+  ],
+};
+
+// Image fill crop of "eShifa logo (6) 1" in Figma.
+export const heroCrop = {
+  width: '167.25%',
+  height: '112.65%',
+  left: '-23.36%',
+  top: '-5%',
+};
+
+export default createStyles({
+  copy: { marginTop: 36, marginHorizontal: 28 },
+  title: {
+    color: colors.navy,
+    fontFamily: fonts.poppins.extraBold,
+    fontSize: 32,
+    lineHeight: 42,
   },
-  stepPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    backgroundColor: 'rgba(255,255,255,0.6)',
-    borderRadius: 20,
+  description: {
+    marginTop: 10,
+    marginRight: 40,
+    color: colors.welcomeText,
+    fontFamily: fonts.poppins.regular,
+    fontSize: 14,
+    lineHeight: 22,
   },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#A7D5DF' },
-  activeDot: { width: 18, height: 6, borderRadius: 3, backgroundColor: colors.blue },
-  hero: {
+  heroArea: {
     flex: 1,
-    minHeight: 230,
-    maxHeight: 410,
-    marginTop: 7,
+    marginTop: 8,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
   },
-  heroImage: { width: '100%', height: '100%' },
-  heroBadge: {
-    position: 'absolute',
-    bottom: 18,
-    left: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    borderRadius: 20,
-    backgroundColor: colors.white,
+  hero: { height: '100%', maxWidth: '100%', aspectRatio: 382 / 567 },
+  actions: {
+    marginTop: 16,
+    marginBottom: 20,
+    gap: 12,
   },
-  badgeIcon: { width: 18, height: 18 },
-  badgeText: { color: colors.ink, fontSize: 11, fontWeight: '600' },
-  copy: { paddingTop: 24, paddingBottom: 17 },
-  eyebrow: {
-    color: colors.accentText,
-    fontSize: 10,
-    letterSpacing: 1.5,
-    fontWeight: '700',
-    marginBottom: 9,
-  },
-  title: { color: colors.ink, fontSize: 31, lineHeight: 37, fontWeight: '800' },
-  description: { color: '#48636A', fontSize: 14, lineHeight: 21, marginTop: 10, maxWidth: 330 },
-  button: {
+  primary: {
     height: 56,
-    borderRadius: 17,
-    backgroundColor: colors.ink,
-    paddingHorizontal: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: 16,
+    gap: 8,
+    paddingHorizontal: 16,
+    backgroundColor: colors.navy,
+    boxShadow:
+      '0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1)',
   },
-  pressed: { opacity: 0.82 },
-  buttonText: { color: colors.white, fontSize: 15, fontWeight: '700' },
-  buttonArrow: { color: colors.white, position: 'absolute', right: 20, fontSize: 21 },
-  footer: { color: '#57757D', textAlign: 'center', fontSize: 11, paddingTop: 13, paddingBottom: 5 },
+  primaryText: {
+    color: colors.white,
+    fontFamily: fonts.inter.bold,
+    fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: 0.14,
+  },
+  secondary: {
+    height: 48,
+    borderRadius: 16,
+    gap: 6,
+    paddingHorizontal: 16,
+    backgroundColor: colors.white,
+    boxShadow: '0px 1px 1px 0px rgba(0,0,0,0.05)',
+  },
+  secondaryText: {
+    color: colors.deepInk,
+    fontFamily: fonts.inter.semiBold,
+    fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: 0.14,
+  },
 });

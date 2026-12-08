@@ -1,48 +1,102 @@
-import React from 'react';
-import { Alert, View } from 'react-native';
+import React, { useState } from 'react';
+import { Alert, Text, View } from 'react-native';
 import {
-  AuthButton,
-  AuthField,
-  AuthHeader,
-  AuthIntro,
-  AuthLayout,
-  AuthTerms,
+  OrDivider,
+  PillButton,
+  ScreenContainer,
 } from '../../shared/AuthComponents';
-import styles from './LoginPhone.styles';
+import {
+  FieldLabel,
+  LoginHeader,
+  LoginSectionIntro,
+  PasswordField,
+  PhoneNumberField,
+  SignUpPrompt,
+} from '../../shared/LoginFields';
+import {
+  ArrowForwardWhite,
+  ArrowShortWhite,
+  EmailWhite,
+  PhoneYellow,
+} from '../../shared/icons';
+import styles, { loginGradient } from './LoginPhone.styles';
 
+// Figma: "Login 1" (patient login with phone number + password)
 export default function LoginPhone({
   phone,
   onChangePhone,
   onBack,
   onContinue,
+  onLoginWithEmail,
+  onSignUp,
 }) {
+  const [password, setPassword] = useState('');
+
   const continueWithPhone = () => {
-    if (phone.replace(/\D/g, '').length < 7) {
+    if (phone.replace(/\D/g, '').length < 10) {
       Alert.alert('Check your number', 'Enter a valid phone number to continue.');
+      return;
+    }
+    if (!password.trim()) {
+      Alert.alert('Password required', 'Enter your password to continue.');
       return;
     }
     onContinue();
   };
 
   return (
-    <AuthLayout>
-      <AuthHeader onBack={onBack} />
-      <AuthIntro
-        title="Login with Number"
-        description="Enter the phone number linked to your eShifa account."
+    <ScreenContainer
+      gradient={loginGradient}
+      header={<LoginHeader variant="patient" onBack={onBack} />}>
+      <Text style={styles.title}>{'Better Care,Brighter\nTomorrow'}</Text>
+      <Text style={styles.subtitle}>Your health,our priority</Text>
+
+      <LoginSectionIntro
+        style={styles.section}
+        icon={<PhoneYellow />}
+        title="Enter Your Phone Number"
+        description={'We’ll send you a verification code\nto keep your account secure.'}
       />
-      <View style={styles.form}>
-        <AuthField
-          label="Phone number"
-          placeholder="Enter your phone number"
-          value={phone}
-          onChangeText={onChangePhone}
-          icon={require('../../../public/phone.png')}
-          keyboardType="phone-pad"
-        />
-      </View>
-      <AuthButton title="Continue" onPress={continueWithPhone} />
-      <AuthTerms />
-    </AuthLayout>
+
+      <FieldLabel style={styles.phoneLabel}>Phone Number</FieldLabel>
+      <PhoneNumberField
+        value={phone}
+        onChangeText={onChangePhone}
+        style={styles.phoneField}
+      />
+
+      <FieldLabel style={styles.passwordLabel}>Password</FieldLabel>
+      <PasswordField
+        value={password}
+        onChangeText={setPassword}
+        style={styles.passwordField}
+      />
+
+      <PillButton
+        title="Continue"
+        testID="auth-continue"
+        onPress={continueWithPhone}
+        style={styles.continueButton}
+        textStyle={styles.continueText}
+        rightIcon={<ArrowShortWhite />}
+        rightIconStyle={styles.continueIcon}
+      />
+
+      <OrDivider style={styles.divider} />
+
+      <PillButton
+        title="Login with Email"
+        testID="login-with-email"
+        onPress={onLoginWithEmail}
+        style={styles.emailButton}
+        textStyle={styles.emailText}
+        leftIcon={<EmailWhite />}
+        leftIconStyle={styles.emailIcon}
+        rightIcon={<ArrowForwardWhite />}
+        rightIconStyle={styles.emailArrow}
+      />
+      <SignUpPrompt onPress={onSignUp} />
+      <View style={styles.bottomSpace} />
+    </ScreenContainer>
   );
 }

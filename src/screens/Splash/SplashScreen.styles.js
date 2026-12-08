@@ -1,7 +1,7 @@
-import { StyleSheet } from 'react-native';
 import colors from '../../theme/colors';
+import { createStyles } from '../../theme/scale';
 
-export default StyleSheet.create({
+export default createStyles({
   screen: {
     flex: 1,
     backgroundColor: colors.background,

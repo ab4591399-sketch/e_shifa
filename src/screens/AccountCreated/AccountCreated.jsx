@@ -1,33 +1,54 @@
 import React from 'react';
-import { Image, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Brand from '../../shared/Brand';
-import { AuthButton } from '../../shared/AuthComponents';
-import styles from './AccountCreated.styles';
+import { Text, View } from 'react-native';
+import colors from '../../theme/colors';
+import {
+  EShifaLogo,
+  GradientFill,
+  PillButton,
+  ScreenContainer,
+  SheetHandle,
+} from '../../shared/AuthComponents';
+import { ArrowShortWhite, SuccessCheck } from '../../shared/icons';
+import { s } from '../../theme/scale';
+import styles, { headerGradient } from './AccountCreated.styles';
 
+// Figma: "Screen 5 Account Created Success Fully"
 export default function AccountCreated({ onContinue }) {
   return (
-    <SafeAreaView style={styles.screen}>
-      <Brand />
-      <View style={styles.content}>
-        <View style={styles.iconWrap}>
-          <Image
-            source={require('../../../public/check_contaner.png')}
-            style={styles.icon}
-            resizeMode="contain"
-          />
+    <ScreenContainer statusBarColor={colors.white}>
+      <View style={styles.header}>
+        <View style={styles.headerGradient}>
+          <GradientFill {...headerGradient} />
         </View>
-        <Text style={styles.eyebrow}>YOU’RE ALL SET</Text>
-        <Text style={styles.title}>Account created!</Text>
-        <Text style={styles.description}>
-          Your eShifa profile is ready. Verify your email to finish setting up
-          your account.
-        </Text>
+        <EShifaLogo variant="white" width={s(170)} height={s(154)} style={styles.logo} />
       </View>
-      <View style={styles.bottom}>
-        <AuthButton title="Verify your account" onPress={onContinue} />
-        <Text style={styles.footer}>Welcome to eShifa</Text>
+
+      <View style={styles.sheet}>
+        <View style={styles.handle}>
+          <SheetHandle />
+        </View>
+
+        <View style={styles.body}>
+          <View style={styles.checkRing}>
+            <SuccessCheck width={s(112)} height={s(112)} />
+          </View>
+          <Text style={styles.title}>Account Created!</Text>
+          <Text style={styles.message}>
+            Your eShifa account is ready. Let’s get you connected with trusted
+            doctors.
+          </Text>
+        </View>
+
+        <PillButton
+          title="Go to Dashboard"
+          testID="go-to-dashboard"
+          onPress={onContinue}
+          style={styles.button}
+          textStyle={styles.buttonText}
+          rightIcon={<ArrowShortWhite />}
+          rightIconStyle={styles.buttonIcon}
+        />
       </View>
-    </SafeAreaView>
+    </ScreenContainer>
   );
 }

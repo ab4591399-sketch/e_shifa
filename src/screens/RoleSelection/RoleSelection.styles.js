@@ -1,49 +1,65 @@
-import { StyleSheet } from 'react-native';
 import colors from '../../theme/colors';
+import fonts from '../../theme/fonts';
+import { createStyles } from '../../theme/scale';
 
-export default StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 24 },
-  header: { height: 66, flexDirection: 'row', alignItems: 'center', gap: 14 },
-  backButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: 'rgba(255,255,255,0.72)',
-    alignItems: 'center',
-    justifyContent: 'center',
+export const roleGradient = {
+  stops: [
+    [0.26442, '#FFFFFF'],
+    [1, '#C4F5FF'],
+  ],
+};
+
+// Image fill crop of "image 4" (patient photo) in Figma.
+export const patientCrop = {
+  width: '100.36%',
+  height: '100%',
+  left: '-0.5%',
+  top: '3.39%',
+};
+
+export default createStyles({
+  waveTop: { position: 'absolute', left: -72, top: -152.13 },
+  waveBottom: { position: 'absolute', left: -95, bottom: -22 },
+
+  header: { height: 160 },
+  title: {
+    position: 'absolute',
+    left: 52,
+    top: 66,
+    color: colors.navy,
+    fontFamily: fonts.poppins.extraBold,
+    fontSize: 40,
+    lineHeight: 45,
   },
-  backArrow: { color: colors.ink, fontSize: 30, lineHeight: 33, marginTop: -4 },
-  intro: { paddingTop: 28, paddingBottom: 23 },
-  eyebrow: {
-    color: colors.accentText,
-    fontSize: 10,
-    letterSpacing: 1.5,
-    fontWeight: '700',
-    marginBottom: 9,
-  },
-  title: { color: colors.ink, fontSize: 27, lineHeight: 33, fontWeight: '800' },
-  description: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 8 },
-  cards: { gap: 14 },
-  card: {
-    minHeight: 186,
-    backgroundColor: colors.white,
-    borderRadius: 23,
+  underline: { position: 'absolute', left: 52, top: 157 },
+  logo: { position: 'absolute', right: 32, top: 0.7 },
+
+  photo: {
+    alignSelf: 'center',
+    width: 190,
+    borderRadius: 28,
+    borderWidth: 2,
+    borderColor: colors.yellow,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(128,193,207,0.25)',
   },
-  pressed: { transform: [{ scale: 0.985 }] },
-  imageWrap: {
-    height: 120,
-    backgroundColor: colors.backgroundSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
+  patientPhoto: { height: 178, marginTop: 40 },
+  doctorPhoto: { height: 178, marginTop: 44 },
+  doctorImage: { width: '100%', height: '100%' },
+
+  button: {
+    alignSelf: 'center',
+    width: 280,
+    marginTop: -18,
+    borderRadius: 25,
+    backgroundColor: colors.navy,
+    boxShadow: '0px 4px 4px 0px rgba(0,0,0,0.25)',
   },
-  image: { width: 145, height: 120 },
-  cardCopy: { paddingHorizontal: 16, paddingVertical: 12 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  roleTitle: { color: colors.ink, fontWeight: '700', fontSize: 15 },
-  arrow: { color: colors.blue, fontSize: 20 },
-  roleDescription: { color: colors.muted, fontSize: 11, marginTop: 3 },
-  footer: { color: '#57757D', textAlign: 'center', fontSize: 11, marginTop: 'auto', paddingVertical: 17 },
+  lastButton: { marginBottom: 36 },
+  buttonText: {
+    color: colors.white,
+    fontFamily: fonts.poppins.bold,
+    fontSize: 24,
+    lineHeight: 40,
+    textAlign: 'center',
+  },
 });

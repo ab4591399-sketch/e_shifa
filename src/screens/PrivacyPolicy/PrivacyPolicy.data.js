@@ -1,0 +1,172 @@
+// Privacy Policy copy, transcribed from the Figma "Privacy policy" frame.
+// Block types: h = heading, p = paragraph, link = URL line, li = bullet list.
+// `mt` is the Figma gap above the block; `intro` blocks sit 5px further left.
+
+export const POLICY_BLOCKS = [
+  {
+    type: 'p',
+    intro: true,
+    mt: 0,
+    text: 'This privacy policy (the policy) is a legal agreement between eShifa (we or us) and you. The policy explains how you are permitted to use the services provided by and the App located at the URL(s):',
+  },
+  { type: 'link', intro: true, mt: 8, text: 'https://live.eshifa.com' },
+  { type: 'link', intro: true, mt: 0, nudge: true, text: 'https://corp.eshifa.com' },
+  {
+    type: 'p',
+    intro: true,
+    mt: 0,
+    text: '(collectively, the site). Unless otherwise specified, all references to site include any software that eShifa provides to you that allows you to access the site from a mobile device (a mobile application). By using this site, you are agreeing to all the policy; if you do not agree with any of these terms, do not access or otherwise use this site or any information contained on this site.',
+  },
+  { type: 'h', intro: true, mt: 12, text: 'What we do:' },
+  {
+    type: 'li',
+    tight: true,
+    mt: 8,
+    items: [
+      'Online doctor consultations.',
+      'Appointment booking.',
+      'Doctor and patient management.',
+      'Healthcare information and medical records.',
+      'Communication between patients and healthcare providers.',
+    ],
+  },
+  { type: 'h', intro: true, mt: 14, text: 'App & Web Privacy\nStatement' },
+  {
+    type: 'p',
+    intro: true,
+    mt: 6,
+    text: "eShifa is committed to protecting users' privacy and handling personal and health information responsibly. By using our telemedicine services, you agree to the collection and use of information according to this Privacy Policy.",
+  },
+  { type: 'h', mt: 7, text: 'Use and disclosure of health\ninformation' },
+  {
+    type: 'p',
+    mt: 7,
+    text: "Health information may be used to provide healthcare, management, and prevention guidance. Personal information is disclosed only as permitted or required by applicable law. eShifa does not sell or rent visitors' personal information.",
+  },
+  { type: 'h', mt: 12, text: 'Security' },
+  {
+    type: 'p',
+    mt: 6,
+    text: 'eShifa uses security measures to protect information against loss, misuse, unauthorized access, or alteration. These include encryption during transmission, encrypted stored data, secure messaging, and secure data transfer. However, complete security of Internet, text, or email communications cannot be guaranteed.',
+  },
+  { type: 'h', mt: 16, text: 'Chat Confidentiality' },
+  {
+    type: 'p',
+    mt: 10,
+    text: 'Information shared through the eShifa App or chat remains confidential and is used for appropriate healthcare and monitoring purposes. In cases involving malpractice or misbehavior, eShifa may access chat messages and session transcripts when necessary.',
+  },
+  { type: 'h', mt: 8, text: 'Information We Collect' },
+  { type: 'p', mt: 11, text: 'The information we collect may include:' },
+  {
+    type: 'li',
+    mt: 0,
+    items: [
+      'Login information and password',
+      'Preferences and communication preferences',
+      'Health or medical information',
+    ],
+  },
+  { type: 'h', mt: 16, text: 'We use and disclose your\ninformation to:' },
+  {
+    type: 'li',
+    mt: 0,
+    items: [
+      'Connect your health information with healthcare providers treating you.',
+      'Respond to healthcare questions and chat requests.',
+      'Monitor and manage your account.',
+      'Improve eShifa and its services.',
+      'Conduct analysis using de-identified health information.',
+      'Provide, maintain, and improve our services.',
+      'Provide customer support and service notifications.',
+      'Monitor service usage and resolve technical issues.',
+      'Fulfill purposes for which information was provided.',
+      'Meet contractual, billing, collection, and legal obligations.',
+    ],
+  },
+  { type: 'h', mt: 17, text: 'Usage Data' },
+  {
+    type: 'p',
+    mt: 9,
+    text: 'We may collect information about how you access and use eShifa, including browser, operating system, visit time, pages viewed, device type, IP address, mobile operating system, browser type, and device identifiers.\nUsage data and web logs are securely stored and accessed only when needed for specific purposes. This information helps us improve the App, identify popular features, resolve technical problems, and improve security.',
+  },
+  { type: 'h', mt: 15, text: 'Transfer of Data' },
+  {
+    type: 'p',
+    mt: 4,
+    text: 'Your personal information may be transferred to and stored in locations where data-protection laws may differ from your jurisdiction. If you are outside Pakistan, your information may be transferred to and processed in Pakistan. By submitting your information, you consent to this transfer.',
+  },
+  { type: 'h', mt: 9, text: 'Security of Data' },
+  {
+    type: 'p',
+    mt: 9,
+    text: 'We take reasonable measures to protect your Personal Data, including secure cloud storage. However, no Internet transmission or electronic storage method is completely secure. You are also responsible for protecting access to your information.',
+  },
+  { type: 'h', mt: 6, text: 'Login' },
+  {
+    type: 'p',
+    mt: 7,
+    text: 'eShifa may allow users to log in using Facebook or Google instead of creating separate credentials.\n\nWhen using Facebook, your name, profile picture, and email address may be shared. When using Google, your name and email address may be shared. Health information is not shared with Facebook or Google.',
+  },
+  { type: 'h', mt: 12, text: 'Links to Other Sites' },
+  {
+    type: 'p',
+    mt: 2,
+    text: 'The App may contain links to other websites. eShifa is not responsible for their privacy practices or content.',
+  },
+  { type: 'h', mt: 6, text: "Children's Privacy" },
+  {
+    type: 'p',
+    mt: 4,
+    text: 'Our services are not intended for children under 18 years without a guardian. We do not knowingly collect personal information from children under 18. If such information is discovered without parental consent, we will take steps to remove it.',
+  },
+  { type: 'h', mt: 8, text: 'Payments' },
+  {
+    type: 'p',
+    mt: 2,
+    text: 'By registering with eShifa, you become a registered user with access to certain services and protected areas of the site. Subscriptions are subject to applicable subscription terms.\n\neShifa will notify registered users of price changes in advance and honor applicable subscription prices during the subscription period. Services may require pre-payment through an integrated third-party payment gateway. The payment provider is responsible for gateway-related data and operational matters.',
+  },
+  { type: 'h', mt: 13, text: "eShifa's Copyright" },
+  {
+    type: 'p',
+    mt: 10,
+    text: 'The eShifa App may contain designs, text, graphics, images, videos, information, logos, icons, software, audio, code, and educational content.',
+  },
+  { type: 'h', mt: 16, text: 'Intellectual Property Rights and\nOur License to Use' },
+  {
+    type: 'p',
+    mt: 9,
+    text: 'The eShifa App may allow users to post certain materials.',
+  },
+  {
+    type: 'li',
+    mt: 0,
+    items: [
+      'User Content may include information such as device type, device identifiers, IP address, phone status, date, time, application information, and location data.',
+      'Using eShifa does not give you ownership or intellectual-property rights in content provided through the App.',
+    ],
+  },
+  { type: 'h', mt: 13, text: 'Consequences of Violating the\nPrivacy Policy' },
+  { type: 'p', mt: 12, text: 'User Content may be removed if it' },
+  {
+    type: 'li',
+    mt: 0,
+    items: [
+      'Violates this Privacy Policy.',
+      'Violates applicable laws or regulations.',
+      'Is abusive, disruptive, offensive, or illegal.',
+      'Violates the rights or safety of eShifa users.',
+    ],
+  },
+  { type: 'h', mt: 11, text: 'For Doctors or Medical\nProfessionals' },
+  {
+    type: 'p',
+    mt: 11,
+    text: 'Doctors and medical professionals using the App acknowledge that they use the service at their own risk and agree to hold the providers, developers, and deployers harmless from certain adverse consequences, claims, legal proceedings, data breaches, or damages resulting from use of the service.',
+  },
+  { type: 'h', mt: 12, text: 'Indemnification' },
+  {
+    type: 'p',
+    mt: 14,
+    text: 'You agree to defend, indemnify, and hold harmless eShifa, its telemedicine platform, medical practitioners, affiliates, licensors, service providers, officers, directors, employees, contractors, agents, suppliers, and successors from applicable claims or liabilities arising from your use or violation of the Privacy Policy.',
+  },
+];
